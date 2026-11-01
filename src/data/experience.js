@@ -69,4 +69,10 @@ export const certifications = [
     badge: "/badges/sap-generative-ai-developer.png",
     verifyUrl: "https://www.credly.com/badges/04655498-1099-423d-96a8-7d5a180dfb30/public_url",
   },
+  {
+    name: "SAP Certified - Back-End Developer",
+    date: "October 30, 2026",
+    badge: "/badges/sap-back-end-developer.png",
+    verifyUrl: "https://www.credly.com/badges/3f1133d6-24c9-429a-8be0-b62478c959e8/public_url",
+  },
 ];
