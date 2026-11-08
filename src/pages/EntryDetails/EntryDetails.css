@@ -1,0 +1,30 @@
+.entry-details { padding-top: calc(var(--nav-h) + 44px); padding-bottom: 80px; min-height: 100svh; }
+.entry-details__back { display: inline-block; color: var(--muted); font: 12px var(--font-mono); margin-bottom: 44px; transition: color 0.2s, transform 0.2s var(--ease); }
+.entry-details__back:hover { color: var(--ink); transform: translateX(-3px); }
+.entry-details__hero { display: grid; gap: 48px; align-items: center; }
+.entry-details__hero--with-image { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); }
+.entry-details__header h1 { font-size: clamp(34px, 4.5vw, 58px); line-height: 1.12; letter-spacing: -0.035em; text-wrap: balance; overflow-wrap: anywhere; max-width: 24ch; }
+.entry-details__meta { display: inline-block; font: 11px var(--font-mono); color: var(--muted); line-height: 1.7; margin-top: 24px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 2px; }
+.entry-details__org { font-size: 14px; line-height: 1.7; margin-top: 14px; }
+.entry-details__intro { font-size: 16px; line-height: 1.85; color: var(--muted); max-width: 65ch; margin-top: 24px; }
+.entry-details__header .btn { margin-top: 26px; }
+.entry-details figure { margin: 0; }
+.entry-details__cover { align-self: center; padding: 16px; border: 1px solid var(--line); background: var(--paper-dim); border-radius: 4px; }
+.entry-details__cover img { width: 100%; max-height: 420px; object-fit: contain; }
+.entry-details__cover--badge { padding: 32px 24px 16px; }
+.entry-details__cover--badge img { max-height: 220px; }
+.entry-details__cover figcaption { font: 9px var(--font-mono); color: var(--muted); text-align: center; margin-top: 16px; line-height: 1.6; }
+.entry-details__story { max-width: 68ch; }
+.entry-details__photos { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line); }
+.entry-details__photos h2 { font-size: 28px; margin-bottom: 24px; }
+.entry-details__gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; }
+.entry-details__gallery img { width: 100%; border: 1px solid var(--line); border-radius: 4px; }
+.entry-details__gallery figcaption { margin-top: 12px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.entry-details__footer { margin-top: 32px; }
+.entry-details__footer .entry-details__back { margin-bottom: 0; }
+@media (max-width: 760px) {
+  .entry-details__hero--with-image { grid-template-columns: 1fr; gap: 28px; }
+  .entry-details__cover { width: 100%; }
+  .entry-details__cover img { max-height: 360px; }
+  .entry-details__cover--badge img { max-height: 200px; }
+}

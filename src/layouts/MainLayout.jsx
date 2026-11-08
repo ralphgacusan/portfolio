@@ -1,3 +1,5 @@
+import PortfolioChat from "../components/PortfolioChat/PortfolioChat";
+import { ImageViewerProvider } from "../components/ImageViewer/ImageViewer";
 import { Outlet, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import Navbar from "../components/Navbar/Navbar";
@@ -20,11 +22,14 @@ export default function MainLayout() {
 
   return (
     <>
-      <Navbar />
-      <main>
-        <Outlet />
-      </main>
-      <Footer />
+      <ImageViewerProvider key={location.pathname}>
+        <Navbar />
+        <main>
+          <Outlet />
+        </main>
+        <Footer />
+      </ImageViewerProvider>
+      <PortfolioChat />
     </>
   );
 }

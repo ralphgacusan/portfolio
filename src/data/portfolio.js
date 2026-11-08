@@ -11,9 +11,9 @@ export const profile = {
   terminalLine: "ralph@dev:~$ whoami",
   terminalOutput: "backend-leaning full-stack developer, BS Information Technology '27",
   about: [
-    "I'm an Information Technology student at the Technological Institute of the Philippines, currently building backend systems and full-stack applications for real use cases rather than just coursework.",
-    "Most of my recent work centers on FastAPI and PostgreSQL — designing modular APIs, handling auth and real-time communication, and integrating them with mobile and web clients. I've also shipped a full Laravel e-commerce platform and an edge-to-cloud OCR pipeline running on a Raspberry Pi.",
-    "Alongside development work, I've built machine learning pipelines in Python for household segmentation and eligibility prediction, which keeps me comfortable moving between application engineering and data work.",
+    "I'm an Information Technology student at the Technological Institute of the Philippines, building backend systems and full-stack applications.",
+    "I work with FastAPI, PostgreSQL, and Laravel, from APIs and real-time services to e-commerce and Raspberry Pi OCR.",
+    "I also build Python machine learning pipelines, connecting application engineering with data analysis.",
   ],
   resumeUrl: "/resume.pdf",
   email: "ralphjayrell.e.gacusan@gmail.com",

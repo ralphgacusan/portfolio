@@ -7,7 +7,7 @@ export const projects = [
     id: "nurtura",
     title: "Nurtura",
     description:
-      "A caregiving coordination backend powering secure, real-time collaboration between caregivers.",
+      "A secure, real-time backend for caregiver coordination.",
     longDescription:
       "Nurtura is a scalable backend for a caregiving coordination platform, built with a modular architecture across six core modules. It exposes secure RESTful APIs for scheduling, communication, and record-keeping between caregivers, with real-time updates powered by WebSockets and a React Native mobile client on top.",
     technologies: ["Python", "FastAPI", "PostgreSQL", "Docker"],
@@ -37,7 +37,7 @@ export const projects = [
       "Used APScheduler alongside WebSocket broadcast events to keep clients in sync without polling",
     ],
     github: "https://github.com/ralphgacusan/nurtura-backend",
-    demo: "https://nurtura-backend-zgz8.onrender.com",
+    demo: "https://nurtura-backend-zgz8.onrender.com/docs",
     year: "2026",
     featured: true,
   },
@@ -46,7 +46,7 @@ export const projects = [
     id: "timplato",
     title: "Timplato",
     description:
-      "A full-stack Laravel e-commerce platform for a kitchenware business.",
+      "A Laravel e-commerce platform for a kitchenware business.",
     longDescription:
       "Timplato is a full-stack e-commerce platform built in Laravel for a kitchenware business, covering everything from product browsing to order fulfillment. It includes role-based access control, secure authentication, and full CRUD across products, orders, users, inventory, and content.",
     technologies: ["PHP", "Laravel", "MySQL", "JavaScript"],
@@ -87,7 +87,7 @@ export const projects = [
     id: "lecture-to-document",
     title: "Lecture-to-Document",
     description:
-      "A lecture digitization app that turns photographed slides and notes into editable documents.",
+      "Turn photographed lectures and notes into editable documents.",
     longDescription:
       "A lecture digitization system that accepts photo uploads, browser camera shots, or images from a Raspberry Pi capture device. A FastAPI backend runs OCR through the Google Vision API, lets users review the text, and exports editable DOCX and PDF documents.",
     technologies: ["Python", "FastAPI", "Firebase"],
@@ -128,7 +128,7 @@ export const projects = [
     id: "pawmilya",
     title: "Pawmilya",
     description:
-      "A full-stack Laravel platform for pet adoption, rehoming, and animal welfare services.",
+      "A Laravel platform for adoption, rehoming, and animal welfare.",
     longDescription:
       "Pawmilya is a full-stack pet adoption platform designed to connect potential adopters with animals while streamlining shelter operations. It provides searchable pet listings, online adoption and rehoming applications, donation and service pages, user accounts, and an administrative panel for managing pets, users, applications, and services.",
     technologies: ["PHP", "Laravel", "MySQL", "JavaScript"],
@@ -179,7 +179,7 @@ export const projects = [
     id: "household-segmentation",
     title: "Household Segmentation & KADIWA Eligibility",
     description:
-      "A machine learning pipeline segmenting households and predicting KADIWA program eligibility.",
+      "Household segmentation and KADIWA eligibility prediction with Python.",
     longDescription:
       "An end-to-end machine learning pipeline analyzing over 41,000 household records to segment households and predict eligibility for the KADIWA program, integrating PSA agricultural datasets to improve data quality.",
     technologies: ["Python", "SQL"],

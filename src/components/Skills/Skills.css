@@ -25,3 +25,5 @@
     gap: 28px;
   }
 }
+
+.skills__group { padding-top: 18px; border-top: 1px solid var(--line); }

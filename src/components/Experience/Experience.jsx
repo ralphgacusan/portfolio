@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import useReveal from "../../hooks/useReveal";
 import {
   experience,
@@ -7,12 +8,12 @@ import {
 } from "../../data/experience";
 import "./Experience.css";
 
-function Timeline({ items, tag }) {
+function Timeline({ items, tag, category }) {
   const ref = useReveal();
   return (
     <div className="timeline reveal" ref={ref}>
-      {items.map((item, i) => (
-        <div className="timeline__item" key={i}>
+      {items.map((item) => (
+        <Link className="timeline__item" key={item.id} to={`/${category}/${item.id}`}>
           <div className="timeline__meta">
             <span className="timeline__period">{item.period}</span>
             <span className="timeline__tag">{tag}</span>
@@ -21,8 +22,9 @@ function Timeline({ items, tag }) {
             <h3 className="timeline__role">{item.role}</h3>
             <p className="timeline__org">{item.org}</p>
             <p className="timeline__desc">{item.description}</p>
+            <span className="entry-read-more">Read story →</span>
           </div>
-        </div>
+        </Link>
       ))}
     </div>
   );
@@ -39,7 +41,7 @@ export default function Experience() {
         <div className="container">
           <p className="section-label">~/experience</p>
           <h2 className="section-heading">Experience.</h2>
-          <Timeline items={experience} tag="Work" />
+          <Timeline items={experience} tag="Work" category="experience" />
         </div>
       </section>
 
@@ -48,7 +50,7 @@ export default function Experience() {
         <div className="container">
           <p className="section-label">~/education</p>
           <h2 className="section-heading">Education.</h2>
-          <Timeline items={education} tag="Education" />
+          <Timeline items={education} tag="Education" category="education" />
         </div>
       </section>
 
@@ -59,26 +61,23 @@ export default function Experience() {
           <h2 className="section-heading">Achievements.</h2>
 
           <div className="achievement-grid reveal" ref={achievementsRef}>
-            {achievements.map((a, i) => (
-              <article className="achievement-card" key={i}>
+            {achievements.map((a) => (
+              <article className="achievement-card" key={a.id}>
                 <div className="achievement-card__thumb">
                   {a.image ? (
-                    <img
-                      src={a.image}
-                      alt={a.imageAlt || `${a.title} proof`}
-                      loading="lazy"
-                    />
+                    <img src={a.image} alt={a.imageAlt || `${a.title} proof`} loading="lazy" />
                   ) : (
                     <span aria-hidden="true">★</span>
                   )}
                 </div>
-                <div className="achievement-card__body">
+                <Link className="achievement-card__body" to={`/achievements/${a.id}`}>
                   <h3 className="achievement-card__title">{a.title}</h3>
                   <p className="achievement-card__period">{a.period}</p>
                   {a.description && (
                     <p className="achievement-card__desc">{a.description}</p>
                   )}
-                </div>
+                  <span className="entry-read-more">Read story →</span>
+                </Link>
               </article>
             ))}
           </div>
@@ -92,8 +91,8 @@ export default function Experience() {
           <h2 className="section-heading">Certifications.</h2>
 
           <div className="cert-grid reveal" ref={certsRef}>
-            {certifications.map((c, i) => (
-              <article className="cert-card" key={i}>
+            {certifications.map((c) => (
+              <article className="cert-card" key={c.id}>
                 <div className="cert-card__badge">
                   {c.badge ? (
                     <img src={c.badge} alt={`${c.name} badge`} loading="lazy" />
@@ -102,19 +101,17 @@ export default function Experience() {
                   )}
                 </div>
                 <div className="cert-card__body">
-                  <h4 className="cert-card__name">{c.name}</h4>
+                  <h4 className="cert-card__name"><Link to={`/certifications/${c.id}`}>{c.name}</Link></h4>
                   <p className="cert-card__date">{c.date}</p>
                 </div>
-                {c.verifyUrl && (
-                  <a
-                    className="cert-card__verify"
-                    href={c.verifyUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Verify ↗
-                  </a>
-                )}
+                <div className="cert-card__actions">
+                  <Link className="cert-card__story" to={`/certifications/${c.id}`}>Read story →</Link>
+                  {c.verifyUrl && (
+                    <a className="cert-card__verify" href={c.verifyUrl} target="_blank" rel="noopener noreferrer">
+                      Verify ↗
+                    </a>
+                  )}
+                </div>
               </article>
             ))}
           </div>

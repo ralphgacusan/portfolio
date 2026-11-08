@@ -126,3 +126,9 @@
 @media (max-width: 640px) {
   .hero__scroll-cue { display: none; }
 }
+
+.hero__content { animation: none; }
+.hero__content > * { animation: heroIn 0.8s var(--ease) both; }
+.hero__headline { animation-delay: 70ms; }
+.hero__subhead { animation-delay: 140ms; }
+.hero__actions { animation-delay: 210ms; }

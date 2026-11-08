@@ -1,15 +1,21 @@
-import { Link } from "react-router-dom";
+import ImageButton from "../ImageViewer/ImageViewer";
+import { Link, useLocation } from "react-router-dom";
 import TechnologyBadge from "../TechnologyBadge/TechnologyBadge";
 import "./ProjectCard.css";
 
 export default function ProjectCard({ project }) {
+  const isHome = useLocation().pathname === "/";
   return (
-    <Link to={`/projects/${project.id}`} className="project-card">
+    <article className={`project-card ${isHome ? "project-card--home" : ""}`}>
       <div className="project-card__media">
-        <img src={project.thumbnail} alt={`${project.title} preview`} loading="lazy" />
+        {isHome ? (
+          <img src={project.thumbnail} alt={`${project.title} preview`} loading="lazy" />
+        ) : (
+          <ImageButton images={[{ src: project.thumbnail, alt: `${project.title} preview` }]} />
+        )}
       </div>
 
-      <div className="project-card__body">
+      <Link to={`/projects/${project.id}`} className="project-card__body">
         <div className="project-card__heading">
           <h3>{project.title}</h3>
           <span className="project-card__year">{project.year}</span>
@@ -25,7 +31,7 @@ export default function ProjectCard({ project }) {
         <span className="project-card__link">
           View project <span className="project-card__arrow">→</span>
         </span>
-      </div>
-    </Link>
+      </Link>
+    </article>
   );
 }
