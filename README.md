@@ -121,3 +121,32 @@ PDF contents automatically.
   to browser storage. Questions are limited to 300 characters.
 - No API keys, backend, additional dependencies, or model download are required
   for Vercel deployment. Run `node scripts/check-chatbot.mjs` to verify its rules.
+
+## Homepage flow and motion
+
+The homepage has seven viewport-sized snap screens: hero, selected work, background,
+toolkit, achievements, certifications, and contact. Both credential screens are
+part of Recognition. Achievements and certifications run newest first, including
+their Previous/Next detail links. Existing URLs remain unchanged.
+
+Native mandatory snapping and `scroll-snap-stop: always` apply on desktop, tablet,
+and phone. Screen heights use `100dvh` (with a `100vh` fallback) to follow mobile browser chrome. Short
+viewports and enlarged text can scroll within a screen, keeping all content
+reachable. Mobile project and achievement cards form horizontal swipe galleries.
+No wheel or touch events are intercepted.
+
+The complete toolkit is visible by default, split into core tools and additional
+categories without duplicate badges. Its responsive grid uses the same viewport
+screen, with overflow available on short displays. Motion includes section title
+entrances, staggered cards, social icon hover feedback, terminal animation, and a
+reading indicator where supported. All motion honors `prefers-reduced-motion`.
+
+The mobile menu is inert when closed, supports Escape, and closes on navigation.
+Contact validation associates errors with fields, focuses the first invalid input,
+and announces submission status. The project gallery sits immediately below the
+main preview, before the technical content. All images retain the image viewer.
+
+Project and achievement cards are single links across their full surface. Credential
+cards use a stretched primary link, with the issuer verification link as a separate
+keyboard target above it. Padding, images, and text all open the detail page;
+verification continues to open the issuer in a new tab. No links are nested.

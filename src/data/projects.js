@@ -9,7 +9,7 @@ export const projects = [
     description:
       "A secure, real-time backend for caregiver coordination.",
     longDescription:
-      "Nurtura is a scalable backend for a caregiving coordination platform, built with a modular architecture across six core modules. It exposes secure RESTful APIs for scheduling, communication, and record-keeping between caregivers, with real-time updates powered by WebSockets and a React Native mobile client on top.",
+      "A caregiving coordination backend with six modules for scheduling, communication, and record-keeping. Secure REST APIs and WebSockets power a React Native mobile client.",
     technologies: ["Python", "FastAPI", "PostgreSQL", "Docker"],
     thumbnail: "/projects/nurtura/thumbnail.png",
     images: [
@@ -48,7 +48,7 @@ export const projects = [
     description:
       "A Laravel e-commerce platform for a kitchenware business.",
     longDescription:
-      "Timplato is a full-stack e-commerce platform built in Laravel for a kitchenware business, covering everything from product browsing to order fulfillment. It includes role-based access control, secure authentication, and full CRUD across products, orders, users, inventory, and content.",
+      "A Laravel kitchenware store covering product browsing through order fulfillment, with secure authentication, role-based access, and management of products, orders, users, inventory, and content.",
     technologies: ["PHP", "Laravel", "MySQL", "JavaScript"],
     thumbnail: "/projects/timplato/thumbnail.png",
     images: [
@@ -89,7 +89,7 @@ export const projects = [
     description:
       "Turn photographed lectures and notes into editable documents.",
     longDescription:
-      "A lecture digitization system that accepts photo uploads, browser camera shots, or images from a Raspberry Pi capture device. A FastAPI backend runs OCR through the Google Vision API, lets users review the text, and exports editable DOCX and PDF documents.",
+      "Turn uploaded photos, browser camera shots, or Raspberry Pi captures into editable documents. FastAPI and Google Vision OCR extract text for review and export to DOCX or PDF.",
     technologies: ["Python", "FastAPI", "Firebase"],
     thumbnail: "/projects/lecture-to-document/thumbnail.png",
     images: [
@@ -130,7 +130,7 @@ export const projects = [
     description:
       "A Laravel platform for adoption, rehoming, and animal welfare.",
     longDescription:
-      "Pawmilya is a full-stack pet adoption platform designed to connect potential adopters with animals while streamlining shelter operations. It provides searchable pet listings, online adoption and rehoming applications, donation and service pages, user accounts, and an administrative panel for managing pets, users, applications, and services.",
+      "A pet adoption platform connecting adopters with animals and supporting shelter operations: searchable listings, adoption and rehoming applications, donations, services, user accounts, and an admin panel.",
     technologies: ["PHP", "Laravel", "MySQL", "JavaScript"],
     thumbnail: "/projects/pawmilya/thumbnail.png",
     images: [

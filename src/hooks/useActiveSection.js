@@ -3,11 +3,11 @@ import { useEffect, useState } from "react";
 // Tracks which section id is currently in the middle of the viewport,
 // so the navbar can show a subtle active-state indicator.
 export default function useActiveSection(sectionIds) {
-  const [active, setActive] = useState(sectionIds[0]);
+  const [active, setActive] = useState(null);
   const key = sectionIds.join("|"); // stable even if a new array is passed
 
   useEffect(() => {
-    const ids = key.split("|");
+    const ids = key.split("|").filter(Boolean);
     const elements = ids
       .map((id) => document.getElementById(id))
       .filter(Boolean);

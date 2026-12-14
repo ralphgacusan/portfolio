@@ -29,7 +29,7 @@
 }
 
 .project-card:hover .project-card__media img {
-  transform: scale(1.04);
+  transform: scale(1.025);
 }
 
 .project-card__body {
@@ -92,3 +92,7 @@
 
 .project-card--home .project-card__desc { font-size: 13.5px; line-height: 1.65; }
 .project-card:focus-within { border-color: var(--ink); }
+
+.project-card:focus-visible { outline-offset: -3px; border-color: var(--ink); }
+.project-card:active { transform: none; box-shadow: none; }
+.project-card__heading h3 { line-height: 1.3; }

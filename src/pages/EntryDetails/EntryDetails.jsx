@@ -37,13 +37,15 @@ export default function EntryDetails({ category }) {
   ];
 
   return (
-    <article className="entry-details container detail-page" key={entry.id}>
+    <article className={`entry-details entry-details--${category} container detail-page`} key={entry.id}>
       {backLink}
-      <div className={`entry-details__hero ${cover ? "entry-details__hero--with-image" : ""}`}>
+      <div className={`entry-details__hero ${entry.badge ? "entry-details__hero--with-badge" : ""}`}>
       <header className="entry-details__header">
-        <p className="section-label">~/{category}</p>
+        <div className="entry-details__eyebrow">
+          <p className="section-label">{label}</p>
+          <p className="entry-details__meta">{entry.period || entry.date}</p>
+        </div>
         <h1>{title}</h1>
-        <p className="entry-details__meta">{entry.period || entry.date}</p>
         {entry.org && <p className="entry-details__org">{entry.org}</p>}
         {(entry.longDescription || entry.description) && <p className="entry-details__intro">{entry.longDescription || entry.description}</p>}
         {entry.verifyUrl && (
@@ -56,7 +58,7 @@ export default function EntryDetails({ category }) {
       {cover && (
         <figure className={`entry-details__cover ${entry.badge ? "entry-details__cover--badge" : ""}`}>
           <ImageButton images={photos} loading="eager" />
-          <figcaption>Click image to take a closer look ↗</figcaption>
+          <figcaption>Expand image ↗</figcaption>
         </figure>
       )}
 

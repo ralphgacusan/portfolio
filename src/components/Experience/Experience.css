@@ -1,17 +1,3 @@
-/* ---------- Full-screen sections ---------- */
-.section--screen {
-  /* the global .section already gives min-height: 100svh and vertical centering */
-  flex-direction: column;
-  align-items: stretch;
-  justify-content: center;
-}
-
-@media (max-width: 640px) {
-  .section--screen {
-    min-height: auto;
-  }
-}
-
 /* ---------- Timeline (Experience & Education) ---------- */
 .timeline {
   margin-top: 44px;
@@ -248,3 +234,59 @@
 .cert-card__actions { grid-area: verify; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
 .cert-card__story { font-size: 12px; color: var(--muted); text-underline-offset: 4px; }
 .cert-card__story:hover { color: var(--ink); text-decoration: underline; }
+
+.recognition__head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 26px; }
+.recognition__head .section-heading { margin-bottom: 0; }
+.recognition__next { display: flex; gap: 12px; padding: 10px 0; font: 11px var(--font-mono); color: var(--muted); }
+.recognition__next span { display: inline-block; transition: transform 0.3s var(--ease); }
+.recognition__next:hover span { transform: translateY(3px); }
+.recognition .achievement-grid { margin-top: 0; gap: 20px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.recognition .cert-grid { margin-top: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.recognition .cert-card { padding: 20px; grid-template-columns: 64px minmax(0,1fr); gap: 8px 18px; }
+.recognition .cert-card__badge { width: 64px; height: 64px; }
+.recognition .cert-card__name { font-size: 16px; }
+.recognition .cert-card__date { font-size: 11px; }
+.recognition .achievement-card__title { font-size: 17px; }
+.recognition .achievement-card__thumb { aspect-ratio: 16 / 10; }
+.recognition .achievement-card__body { flex: 1; }
+.recognition .entry-read-more { margin-top: auto; padding-top: 14px; }
+#certifications { background: var(--paper-dim); }
+@media (max-width: 700px) {
+  .recognition__head { align-items: start; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+  .recognition__next { padding: 0; }
+  .recognition .achievement-grid { grid-auto-flow: column; grid-auto-columns: 86%; grid-template-columns: none; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; padding: 3px 0 12px; scrollbar-width: thin; }
+  .recognition .achievement-card { scroll-snap-align: start; }
+  .recognition .cert-grid { grid-template-columns: 1fr; gap: 10px; }
+  .recognition .cert-card { padding: 12px 14px; grid-template-columns: 42px minmax(0,1fr); gap: 5px 12px; }
+  .recognition .cert-card__badge { width: 42px; height: 42px; }
+  .recognition .cert-card__name { font-size: 13px; }
+  .recognition .cert-card__date { font-size: 10px; }
+  .recognition .cert-card__story, .recognition .cert-card__verify { font-size: 10px; }
+  .recognition .cert-card__verify { padding: 3px 8px; }
+}
+
+/* Consistent card rhythm across Recognition's two screens. */
+.recognition .cert-card { background: var(--paper); align-items: start; padding: 20px 22px; min-height: 128px; }
+.recognition .cert-card__badge { align-self: center; padding: 5px; }
+.recognition .cert-card__name { font-size: 15px; font-weight: 500; line-height: 1.4; }
+.recognition .cert-card__date { margin-top: 5px; }
+.recognition .cert-card__actions { align-self: end; gap: 16px; }
+.recognition .cert-card__verify { padding: 4px 10px; }
+.recognition .achievement-card { background: var(--paper); }
+.recognition .achievement-card__title { font-weight: 500; line-height: 1.4; }
+@media (max-width: 700px) { .recognition .cert-card { padding: 12px 14px; min-height: 0; } .recognition .cert-card__name { font-size: 13px; } }
+
+/* One clear card destination, with issuer verification above the link overlay. */
+.cert-card { position: relative; isolation: isolate; cursor: pointer; }
+.cert-card__primary-link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.cert-card__verify { position: relative; z-index: 2; display: inline-flex; align-items: center; justify-content: center; min-height: 32px; }
+.cert-card__primary-link:focus-visible { outline: none; }
+.cert-card:has(.cert-card__primary-link:focus-visible) { outline: 2px solid var(--ink); outline-offset: -3px; border-color: var(--ink); }
+.cert-card__arrow { display: inline-block; transition: transform 0.3s var(--ease); }
+.cert-card:hover .cert-card__arrow { transform: translate(2px,-2px); }
+.cert-card:hover .cert-card__name { color: var(--ink); }
+.achievement-card__thumb img { transition: transform 0.5s var(--ease); }
+.achievement-card:hover .achievement-card__thumb img { transform: scale(1.025); }
+.achievement-card:focus-visible { outline-offset: -3px; border-color: var(--ink); }
+.achievement-card:active, .cert-card:active { transform: none; box-shadow: none; }
+@media (pointer: coarse) { .cert-card__verify { min-height: 40px; } }

@@ -35,7 +35,7 @@ export default function ProjectDetails() {
             <h1>{project.title}</h1>
             <p className="project-details__overview">{project.longDescription}</p>
             <div className="project-details__links">
-              {project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer" className="btn">Live demo ↗</a>}
+              {project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer" className="btn">{project.demo.endsWith("/docs") ? "Explore API docs ↗" : "Live demo ↗"}</a>}
               {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn btn-outline">View code ↗</a>}
             </div>
           </div>
@@ -55,16 +55,18 @@ export default function ProjectDetails() {
         {photos.length > 0 && (
           <section className="project-details__visuals" aria-label="Project screenshots">
             <div className="project-details__cover"><ImageButton images={photos} loading="eager" /></div>
-            <div className="project-details__gallery-heading"><p className="section-label">A closer look</p><span>{photos.length} images · Click to expand</span></div>
-            {photos.length > 1 && <div className="project-details__gallery">
+          </section>
+        )}
+
+        {photos.length > 1 && <section className="project-details__screenshots" aria-label="More project screenshots">
+            <div className="project-details__gallery-heading"><p className="section-label">A closer look</p><span>{photos.length} images · Expand ↗</span></div>
+            <div className="project-details__gallery">
               {photos.slice(1).map((photo, i) => <div className="project-details__gallery-item" key={photo.src}>
                 <ImageButton images={photos} index={i + 1} />
                 <span className="project-details__image-number">{String(i + 2).padStart(2, "0")}</span>
               </div>)}
-            </div>}
-          </section>
-        )}
-
+            </div>
+        </section>}
         <div className="detail-layout">
           <nav className="detail-index" aria-label="On this project page">
             <p>Inside the project</p>

@@ -11,6 +11,7 @@ export default function useReveal(options) {
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
       el.classList.add("is-visible");
+      el.closest(".section")?.classList.add("section--entered");
       return;
     }
 
@@ -18,6 +19,7 @@ export default function useReveal(options) {
       ([entry]) => {
         if (entry.isIntersecting) {
           el.classList.add("is-visible");
+          el.closest(".section")?.classList.add("section--entered");
           observer.unobserve(el);
         }
       },

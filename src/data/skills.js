@@ -5,6 +5,7 @@ export const skillGroups = [
     category: "Languages",
     items: [
       { name: "Python", icon: "python" },
+      { name: "SAP ABAP", icon: "sap" },
       { name: "Java", icon: "java" },
       { name: "C#", icon: "csharp" },
       { name: "PHP", icon: "php" },

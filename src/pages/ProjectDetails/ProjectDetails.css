@@ -46,3 +46,8 @@
   .project-details__features { grid-template-columns: 1fr; }
   .project-details__pairs li { padding: 18px; }
 }
+
+.project-details__screenshots { margin-top: 24px; }
+.project-details__gallery-item { transition: border-color 0.3s, transform 0.3s var(--ease); }
+.project-details__gallery-item:hover { border-color: var(--ink); transform: translateY(-3px); }
+@media (min-width: 900px) { .project-details__gallery-item { flex-basis: calc((100% - 24px) / 3); } }

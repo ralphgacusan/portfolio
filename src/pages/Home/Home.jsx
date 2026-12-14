@@ -9,9 +9,9 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <FeaturedProjects />
       <About />
       <Skills />
-      <FeaturedProjects />
       <Experience />
       <Contact />
     </>

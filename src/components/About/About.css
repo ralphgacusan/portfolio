@@ -1,33 +1,37 @@
-.about__inner {
-  display: grid;
-  grid-template-columns: 0.9fr 1.4fr;
-  gap: 64px;
-}
-
-.about__label-col {
-  position: sticky;
-  top: calc(var(--nav-h) + 40px);
-  align-self: start;
-}
-
-.about__paragraph {
-  font-size: 16.5px;
-  line-height: 1.75;
-  color: var(--muted);
-  margin-bottom: 20px;
-  max-width: 62ch;
-}
-
-.about__paragraph:first-child {
-  color: var(--ink);
-}
-
+.about { background: var(--paper-dim); }
+.about__inner { display: grid; grid-template-columns: 0.9fr 1.4fr; gap: 64px; align-items: center; }
+.about__label-col { align-self: start; }
+.about__paragraph { font-size: clamp(21px, 2.2vw, 28px); line-height: 1.5; color: var(--ink); max-width: 34ch; margin-bottom: 28px; letter-spacing: -0.025em; }
+.about__journey { margin-top: 28px; }
+.about__journey > div + div { margin-top: 26px; }
+.about__subheading { font: 11px var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.about__journey .timeline { margin-top: 12px; }
+.about__journey .timeline__item { grid-template-columns: 130px minmax(0,1fr); gap: 20px; padding: 18px 0; }
+.about__journey .timeline__role { font-size: clamp(19px, 1.8vw, 24px); line-height: 1.25; }
+.about__journey .timeline__period { font-size: 11px; line-height: 1.65; }
+.about__journey .timeline__org { font-size: 15px; line-height: 1.5; margin-bottom: 0; }
+.about__journey .entry-read-more { font-size: 11px; margin-top: 10px; }
+.about__journey .timeline__tag { display: none; }
 @media (max-width: 860px) {
-  .about__inner {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-  .about__label-col {
-    position: static;
-  }
+  .about__inner { grid-template-columns: 1fr; gap: 24px; }
+  .about__inner .section-heading { max-width: 18ch; margin-bottom: 0; }
+  .about__paragraph { font-size: 21px; margin-bottom: 20px; }
+  .about__journey { margin-top: 20px; }
+}
+@media (max-width: 480px) {
+  .about__journey .timeline__item { grid-template-columns: 1fr; gap: 8px; padding: 14px 0; }
+  .about__journey .timeline__meta { flex-direction: row; }
+  .about__journey .timeline__role { font-size: 20px; }
+  .about__journey > div + div { margin-top: 20px; }
+}
+
+@media (max-width: 700px) and (max-height: 700px) {
+  .about__inner { gap: 16px; }
+  .about__paragraph { font-size: 18px; line-height: 1.5; margin-bottom: 16px; }
+  .about__journey { margin-top: 16px; }
+  .about__journey .timeline__item { padding: 10px 0; gap: 6px; }
+  .about__journey .timeline__role { font-size: 19px; }
+  .about__journey .timeline__org { font-size: 13px; }
+  .about__journey .entry-read-more { margin-top: 6px; }
+  .about__journey > div + div { margin-top: 16px; }
 }

@@ -12,9 +12,10 @@
   align-items: flex-start;
   justify-self: start;
   align-self: start;
-  width: 280px;
+  width: 100%;
   max-width: 100%;
-  height: 112px;
+  min-height: 112px;
+  height: auto;
   gap: 6px;
   padding: 14px 20px;
   border: 1px solid var(--line);
@@ -53,7 +54,7 @@
 .entry-navigation .entry-navigation__next { grid-column: 2; justify-self: end; align-items: flex-end; text-align: right; }
 @media (max-width: 640px) {
   .entry-navigation { gap: 12px; }
-  .entry-navigation a { width: 100%; height: 112px; padding: 12px; gap: 6px; }
+  .entry-navigation a { width: 100%; min-height: 112px; height: auto; padding: 12px; gap: 6px; }
   .entry-navigation strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 13px; }
   .entry-navigation__direction { gap: 8px; font-size: 11px; }
   .entry-navigation__arrow { width: 30px; height: 30px; }

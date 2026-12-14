@@ -5,18 +5,15 @@ import { profile } from "../../data/portfolio";
 import "./Navbar.css";
 
 const NAV_LINKS = [
-  { label: "About", id: "about" },
-  { label: "Skills", id: "skills" },
   { label: "Projects", id: "projects" },
-  { label: "Experience", id: "experience" },
-  { label: "Education", id: "education" },
-  { label: "Achievements", id: "achievements" },
-  { label: "Certifications", id: "certifications" },
+  { label: "About", id: "about" },
+  { label: "Toolkit", id: "skills" },
+  { label: "Recognition", id: "achievements" },
   { label: "Contact", id: "contact" },
 ];
 
 // defined once, outside the component, so it's the same array every render
-const NAV_IDS = NAV_LINKS.map((l) => l.id);
+const NAV_IDS = ["home", ...NAV_LINKS.map((l) => l.id), "certifications"];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -24,7 +21,20 @@ export default function Navbar() {
   const location = useLocation();
   const navigate = useNavigate();
   const isHome = location.pathname === "/";
-  const active = useActiveSection(NAV_IDS);
+  const activeSection = useActiveSection(isHome ? NAV_IDS : []);
+  const active = activeSection === "certifications" ? "achievements" : activeSection;
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        document.getElementById("navigation-toggle")?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -37,7 +47,7 @@ export default function Navbar() {
     e.preventDefault();
     setOpen(false);
     if (isHome) {
-      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+      document.getElementById(id)?.scrollIntoView({ behavior: "auto" });
     } else {
       navigate("/#" + id);
     }
@@ -49,10 +59,11 @@ export default function Navbar() {
         <Link
           to="/"
           className="navbar__logo"
+          aria-label={`${profile.name} — home`}
           onClick={(e) => {
             if (isHome) {
               e.preventDefault();
-              window.scrollTo({ top: 0, behavior: "smooth" });
+              window.scrollTo({ top: 0, behavior: "auto" });
             }
           }}
         >
@@ -64,7 +75,8 @@ export default function Navbar() {
           {NAV_LINKS.map((link) => (
             <a
               key={link.id}
-              href={`#${link.id}`}
+              href={`/#${link.id}`}
+              aria-current={isHome && active === link.id ? "location" : undefined}
               className={`navbar__link ${isHome && active === link.id ? "is-active" : ""}`}
               onClick={(e) => handleNavClick(e, link.id)}
             >
@@ -78,9 +90,11 @@ export default function Navbar() {
         </Link>
 
         <button
+          id="navigation-toggle"
           className={`navbar__toggle ${open ? "is-open" : ""}`}
           aria-label="Toggle navigation menu"
           aria-expanded={open}
+          aria-controls="mobile-navigation"
           onClick={() => setOpen((o) => !o)}
         >
           <span />
@@ -88,16 +102,16 @@ export default function Navbar() {
         </button>
       </div>
 
-      <div className={`navbar__mobile ${open ? "is-open" : ""}`}>
+      <nav id="mobile-navigation" aria-label="Mobile navigation" inert={!open} className={`navbar__mobile ${open ? "is-open" : ""}`}>
         {NAV_LINKS.map((link) => (
-          <a key={link.id} href={`#${link.id}`} onClick={(e) => handleNavClick(e, link.id)}>
+          <a key={link.id} href={`/#${link.id}`} onClick={(e) => handleNavClick(e, link.id)}>
             {link.label}
           </a>
         ))}
         <Link to="/projects" onClick={() => setOpen(false)}>
           All projects
         </Link>
-      </div>
+      </nav>
     </header>
   );
 }

@@ -1,5 +1,6 @@
 import {
   SiJavascript,
+  SiSap,
   SiTypescript,
   SiPython,
   SiReact,
@@ -31,6 +32,7 @@ import {
 import { FaDatabase, FaAws, FaJava } from "react-icons/fa";
 
 export const iconMap = {
+  sap: SiSap,
   javascript: SiJavascript,
   typescript: SiTypescript,
   python: SiPython,

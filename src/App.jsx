@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom";
+import { Link, Routes, Route } from "react-router-dom";
 import MainLayout from "./layouts/MainLayout";
 import Home from "./pages/Home/Home";
 import Projects from "./pages/Projects/Projects";
@@ -16,6 +16,7 @@ export default function App() {
         ))}
         <Route path="/projects" element={<Projects />} />
         <Route path="/projects/:projectId" element={<ProjectDetails />} />
+        <Route path="*" element={<div className="project-not-found container"><p className="section-label">404 / page not found</p><h1>A little off the map.</h1><p>This page may have moved. Find your way back to the work.</p><Link className="btn" to="/">Back to the portfolio ↗</Link></div>} />
       </Route>
     </Routes>
   );

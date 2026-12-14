@@ -12,14 +12,15 @@ export default function FeaturedProjects() {
       <div className="container">
         <div className="featured-projects__head">
           <div>
-            <p className="section-label">~/projects</p>
+            <p className="section-label">01 / selected work</p>
             <h2 className="section-heading">Selected work.</h2>
           </div>
           <Link to="/projects" className="btn btn-outline featured-projects__all">
-            View all projects
+            All projects ↗
           </Link>
         </div>
 
+        <p className="mobile-swipe-hint">Swipe to explore <span aria-hidden="true">→</span></p>
         <div className="reveal" ref={revealRef}>
           <ProjectGrid projects={featured} />
         </div>
